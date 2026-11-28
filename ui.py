@@ -8,11 +8,11 @@ import json
 import math
 import os
 import queue
-import shutil
 import subprocess
 import threading
 import tkinter as tk
 from tkinter import messagebox, ttk
+from sim_build import ensure_binary
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 CFG = os.path.join(HERE, "config.cfg")
@@ -170,30 +170,6 @@ def read_heat(path):
     if not rows or any(len(r) != len(rows[0]) for r in rows):
         raise ValueError("temperature.csv is empty or not rectangular")
     return rows
-
-
-# --------------------------------------------------------------------------- simulator build/run
-def find_compiler():
-    for name in ("g++", "clang++", "c++"):
-        p = shutil.which(name)
-        if p:
-            return p
-    return None
-
-
-def ensure_binary():
-    """Compile when the binary is missing or older than the source. Returns None or an error text."""
-    if not os.path.exists(SRC):
-        return f"Source file not found: {SRC}"
-    if os.path.exists(EXE) and os.path.getmtime(EXE) >= os.path.getmtime(SRC):
-        return None
-    cc = find_compiler()
-    if not cc:
-        return "No C++ compiler found (g++ / clang++). Install one (e.g. MinGW-w64 on Windows) and try again."
-    p = subprocess.run([cc, "-O2", "-std=c++17", SRC, "-o", EXE], capture_output=True, text=True, cwd=HERE)
-    if p.returncode != 0:
-        return "Compilation failed:\n\n" + (p.stderr or p.stdout)
-    return None
 
 
 # --------------------------------------------------------------------------- colours

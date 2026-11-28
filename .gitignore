@@ -1,0 +1,14 @@
+# Build outputs
+thermal_sim
+thermal_sim.exe
+*.obj
+*.o
+
+# Simulator and training outputs
+temperature.csv
+config_best.cfg
+config.cfg.bak
+
+# Python
+__pycache__/
+*.pyc
