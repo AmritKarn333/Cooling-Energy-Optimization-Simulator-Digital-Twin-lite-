@@ -5,7 +5,7 @@ A deliberately simple college-project prototype. It is **not CFD** and should no
 ## Components in the sketch
 
 - Black boundary: room.
-- Red rectangles (`rack=`): CPU racks, adding heat at a constant rate.
+- Red rectangles (`rack=`): CPU racks, adding heat at a constant rate.. 
 - Green rectangles (`fan=`): directional fans.
 - White-outlined rectangle (`cooling=`): the cooling point/line. `mode=fixed` pulls cells toward its target temperature; `mode=exhaust` pulls cells toward ambient. Move it with x/y/w/h.
 
